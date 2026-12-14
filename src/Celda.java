@@ -80,9 +80,13 @@ public class Celda {
     private boolean esArticulo(String id, int numeroArticulo) {
         // TODO: 53 - Devuelve si el atributo artículo al que hace referencia
         //  el parámetro tiene el id que se indica si es que ese artículo no es null
-
-
-        return false;
+        return switch (numeroArticulo) {
+            case 1 -> id.equals(articulo1.getId());
+            case 2 -> id.equals(articulo2.getId());
+            case 3 -> id.equals(articulo3.getId());
+            case 4 -> id.equals(articulo4.getId());
+            default -> false;
+        };
     }
 
     /**
